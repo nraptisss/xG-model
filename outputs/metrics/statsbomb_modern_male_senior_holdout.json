@@ -1,0 +1,98 @@
+{
+  "split": {
+    "train_end_year": 2019,
+    "validation_years": [
+      2020,
+      2021
+    ],
+    "test_start_year": 2022
+  },
+  "counts": {
+    "train_shots": 51266,
+    "train_goals": 5398,
+    "validation_shots": 2880,
+    "validation_goals": 367,
+    "test_shots": 10557,
+    "test_goals": 1231,
+    "test_matches": 412,
+    "test_penalties": 301,
+    "test_non_penalty_shots": 10256
+  },
+  "validation_weight_search": {
+    "weights": {
+      "baseline": 0.1,
+      "freeze": 0.9
+    },
+    "validation_log_loss": 0.3026155362889505
+  },
+  "baseline_test": {
+    "model_name": "Baseline",
+    "log_loss": 0.29328599960497165,
+    "brier_score": 0.08351835716983662,
+    "auc_roc": 0.7869612970246612,
+    "ece": 0.008672776248778906,
+    "mean_xg": 0.11916094931449003,
+    "actual_goal_rate": 0.11660509614473809
+  },
+  "freeze_test": {
+    "model_name": "Freeze",
+    "log_loss": 0.2737907640044246,
+    "brier_score": 0.07807568473985561,
+    "auc_roc": 0.8186971235784134,
+    "ece": 0.007657258890234336,
+    "mean_xg": 0.114583944400346,
+    "actual_goal_rate": 0.11660509614473809
+  },
+  "ensemble_test": {
+    "model_name": "Ensemble",
+    "log_loss": 0.2740051490833605,
+    "brier_score": 0.07814602404409625,
+    "auc_roc": 0.81798742995178,
+    "ece": 0.00824316749828632,
+    "mean_xg": 0.11504164229755022,
+    "actual_goal_rate": 0.11660509614473809
+  },
+  "baseline_test_non_penalty": {
+    "model_name": "Baseline Non-Penalty",
+    "log_loss": 0.2843788946350885,
+    "brier_score": 0.08000400855136151,
+    "auc_roc": 0.7492666809885055,
+    "ece": 0.008116619512323486,
+    "mean_xg": 0.1007866315106379,
+    "actual_goal_rate": 0.09896645865834633
+  },
+  "freeze_test_non_penalty": {
+    "model_name": "Freeze Non-Penalty",
+    "log_loss": 0.26810091464641234,
+    "brier_score": 0.07611072786276384,
+    "auc_roc": 0.786543264302426,
+    "ece": 0.00654966708232922,
+    "mean_xg": 0.09644848034133613,
+    "actual_goal_rate": 0.09896645865834633
+  },
+  "ensemble_test_non_penalty": {
+    "model_name": "Ensemble Non-Penalty",
+    "log_loss": 0.2680786505240122,
+    "brier_score": 0.07608039591032356,
+    "auc_roc": 0.7859336443979844,
+    "ece": 0.006708654153640555,
+    "mean_xg": 0.09688229319880563,
+    "actual_goal_rate": 0.09896645865834633
+  },
+  "bootstrap_match_level": {
+    "n_bootstrap": 2000,
+    "logloss_diff_mean": 0.01925852912201035,
+    "logloss_diff_ci_2_5": 0.015609180137630758,
+    "logloss_diff_ci_97_5": 0.022848248720831684,
+    "brier_diff_mean": 0.005376893289027575,
+    "brier_diff_ci_2_5": 0.0042150444203570125,
+    "brier_diff_ci_97_5": 0.006593209497407221
+  },
+  "xgb_freeze_settings": {
+    "n_estimators": 150,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.7
+  }
+}

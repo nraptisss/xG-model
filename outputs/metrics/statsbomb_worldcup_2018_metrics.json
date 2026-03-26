@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "competition": "FIFA World Cup",
+    "season": "2018",
+    "limit_matches": 64,
+    "matches_loaded": 64,
+    "selected_competitions": [],
+    "used_cache": true,
+    "n_shots": 1706,
+    "goal_rate": 0.10726846424384526,
+    "freeze_frame_rows": 1638,
+    "keeper_rows": 1637
+  },
+  "baseline": {
+    "model_name": "Baseline",
+    "log_loss": 0.2669563592850556,
+    "brier_score": 0.07517795205869199,
+    "auc_roc": 0.80241219336297,
+    "ece": 0.012220900226076737,
+    "mean_xg": 0.1076418749729286,
+    "actual_goal_rate": 0.10726846424384526
+  },
+  "xgb_lite": {
+    "model_name": "XGB Lite",
+    "log_loss": 0.2810153228944991,
+    "brier_score": 0.07792639092275679,
+    "auc_roc": 0.760583619474075,
+    "ece": 0.015272387230260007,
+    "mean_xg": 0.10712095663379463,
+    "actual_goal_rate": 0.10726846424384526
+  },
+  "xgb_freeze": {
+    "model_name": "XGB Freeze",
+    "log_loss": 0.26657559371224515,
+    "brier_score": 0.0733182373158365,
+    "auc_roc": 0.7875256988471847,
+    "ece": 0.018389232172810875,
+    "mean_xg": 0.1068472793895712,
+    "actual_goal_rate": 0.10726846424384526
+  },
+  "baseline_freeze_ensemble": {
+    "model_name": "Baseline + Freeze Ensemble",
+    "log_loss": 0.26186877748710885,
+    "brier_score": 0.07304676103157814,
+    "auc_roc": 0.8036679834522746,
+    "ece": 0.013247433996283252,
+    "mean_xg": 0.1072445771812499,
+    "actual_goal_rate": 0.10726846424384526
+  },
+  "ensemble_weights": {
+    "baseline": 0.5,
+    "xgb_freeze": 0.5
+  },
+  "xgb_settings": {
+    "lite": {
+      "n_estimators": 150,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.7
+    },
+    "freeze": {
+      "n_estimators": 150,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.7
+    },
+    "uses_scale_pos_weight": false
+  }
+}

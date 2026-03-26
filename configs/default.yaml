@@ -1,0 +1,74 @@
+project:
+  name: xg-model
+  random_state: 42
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  external_data: data/external
+  model_dir: outputs/models
+  metrics_dir: outputs/metrics
+  figures_dir: outputs/figures
+
+data:
+  statsbomb:
+    enabled: true
+    competitions: []
+    include_freeze_frames: true
+  understat:
+    enabled: true
+    leagues:
+      - EPL
+      - La_liga
+      - Bundesliga
+    seasons:
+      start: 2015
+      end: 2024
+  fbref:
+    enabled: false
+
+features:
+  include_freeze_frame: true
+  include_raw_coordinates: true
+  central_channel_threshold: 10.0
+
+training:
+  cv_splits: 5
+  calibration_bins: 10
+  holdout:
+    train_seasons:
+      - "2015"
+      - "2016"
+      - "2017"
+      - "2018"
+      - "2019"
+      - "2020"
+      - "2021"
+      - "2022"
+    test_seasons:
+      - "2023"
+      - "2024"
+
+models:
+  baseline:
+    C: 1.0
+    max_iter: 1000
+  xgboost:
+    n_estimators: 500
+    max_depth: 4
+    learning_rate: 0.03
+    subsample: 0.8
+    colsample_bytree: 0.7
+    min_child_weight: 10
+    gamma: 1.0
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    eval_metric: logloss
+    tree_method: hist
+  tune:
+    n_trials: 100
+  ensemble:
+    weights:
+      baseline: 0.1
+      xgb: 0.5
+      deep: 0.4
